@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charles Corpuz | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{--navy:#0a1628;--navy2:#112240;--accent:#4a9eff;--soft:#a8d4ff;--txt:#e8f0fe;--muted:#8aa3c8;--border:rgba(74,158,255,0.18);--card:rgba(17,34,64,0.85);}
+  html{scroll-behavior:smooth;}
+  body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--txt);line-height:1.7;}
+  nav{position:fixed;top:0;width:100%;z-index:99;background:rgba(10,22,40,0.95);border-bottom:1px solid var(--border);padding:0 2.5rem;display:flex;justify-content:space-between;align-items:center;height:58px;}
+  .logo{font-family:'Playfair Display',serif;color:var(--soft);font-size:1.1rem;}
+  nav ul{display:flex;gap:2rem;list-style:none;}
+  nav a{color:var(--muted);text-decoration:none;font-size:.875rem;font-weight:500;transition:color .2s;}
+  nav a:hover{color:var(--accent);}
+  section{padding:5rem 2rem;max-width:860px;margin:0 auto;}
+  .label{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:.4rem;}
+  h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.4rem);margin-bottom:.6rem;}
+  .line{width:44px;height:2px;background:var(--accent);border-radius:2px;margin-bottom:2rem;}
+  #home{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:4rem;}
+  .badge{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);border:1px solid var(--border);padding:.3rem 1rem;border-radius:100px;margin-bottom:1.5rem;}
+  h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,6vw,5rem);line-height:1.1;margin-bottom:1rem;}
+  h1 span{color:var(--accent);}
+  .sub{color:var(--muted);max-width:500px;font-weight:300;margin-bottom:2rem;}
+  .btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;}
+  .btn{padding:.7rem 1.6rem;border-radius:8px;font-size:.88rem;font-weight:500;text-decoration:none;transition:all .2s;}
+  .btn-p{background:var(--accent);color:var(--navy);border:none;}
+  .btn-p:hover{background:var(--soft);}
+  .btn-o{background:transparent;color:var(--accent);border:1px solid var(--accent);}
+  .btn-o:hover{background:rgba(74,158,255,.08);}
+  .about-grid{display:grid;grid-template-columns:auto 1fr;gap:2.5rem;align-items:start;}
+  .avatar{width:140px;height:140px;border-radius:50%;background:var(--navy2);border:3px solid var(--accent);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:2.8rem;color:var(--soft);}
+  .about-grid p{color:var(--muted);font-size:.95rem;margin-bottom:.8rem;}
+  .chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem;}
+  .chip{font-size:.75rem;padding:.25rem .7rem;background:rgba(74,158,255,.1);border:1px solid var(--border);border-radius:100px;color:var(--soft);}
+  .hobbies{margin-top:1rem;}
+  .hobbies h4{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem;}
+  .dot{width:5px;height:5px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+  .row{display:flex;align-items:center;gap:.5rem;font-size:.87rem;color:var(--muted);margin-bottom:.35rem;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem;transition:border-color .2s;}
+  .card:hover{border-color:var(--accent);}
+  .icon{font-size:1.2rem;width:38px;height:38px;border-radius:9px;background:rgba(74,158,255,.12);display:flex;align-items:center;justify-content:center;margin-bottom:.7rem;}
+  .card h3{font-size:.93rem;font-weight:500;margin-bottom:.4rem;}
+  .card p{font-size:.83rem;color:var(--muted);margin-bottom:.85rem;line-height:1.55;}
+  .tags{display:flex;flex-wrap:wrap;gap:.35rem;}
+  .tag{font-size:.7rem;padding:.18rem .55rem;background:rgba(74,158,255,.08);border:1px solid rgba(74,158,255,.2);border-radius:6px;color:var(--soft);}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+  .skill-g{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.1rem;}
+  .skill-g h4{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin-bottom:.8rem;}
+  .contact-box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:2.5rem;text-align:center;}
+  .contact-box p{color:var(--muted);margin-bottom:1.5rem;max-width:380px;margin-left:auto;margin-right:auto;}
+  .clinks{display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap;}
+  .clink{display:flex;align-items:center;gap:.45rem;padding:.6rem 1.1rem;border-radius:8px;border:1px solid var(--border);color:var(--muted);text-decoration:none;font-size:.85rem;font-weight:500;transition:all .2s;}
+  .clink:hover{border-color:var(--accent);color:var(--accent);}
+  footer{text-align:center;padding:1.5rem;border-top:1px solid var(--border);color:var(--muted);font-size:.8rem;}
+  @media(max-width:640px){.about-grid,.grid2,.grid3{grid-template-columns:1fr;}nav{padding:0 1.2rem;}nav ul{gap:1.2rem;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Student Portfolio</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="home">
+  <div class="badge">IT Student · Portfolio</div>
+  <h1>Charles<br><span>Corpuz</span></h1>
+  <p class="sub">Aspiring IT professional passionate about building digital solutions and exploring the world of technology.</p>
+  <div class="btns">
+    <a href="#projects" class="btn btn-p">View Projects</a>
+    <a href="#contact" class="btn btn-o">Get in Touch</a>
+  </div>
+</section>
+
+<section id="about">
+  <p class="label">Who I Am</p>
+  <h2>About Me</h2>
+  <div class="line"></div>
+  <div class="about-grid">
+    <div class="avatar">CC</div>
+    <div>
+      <p>Hi! I'm Charles, an IT student who loves learning and building things. I enjoy coding, exploring web technologies, and solving problems through software.</p>
+      <p>Currently growing my skills in Java and web development, aiming to become a well-rounded IT professional.</p>
+      <div class="chips">
+        <span class="chip">IT Student</span><span class="chip">Java</span><span class="chip">Web Dev</span><span class="chip">Baguio, PH</span>
+      </div>
+      <div class="hobbies">
+        <h4 style="margin-top:1rem;">Hobbies</h4>
+        <div class="row"><div class="dot"></div>Playing online games</div>
+        <div class="row"><div class="dot"></div>Watching tech videos and tutorials</div>
+        <div class="row"><div class="dot"></div>Listening to music</div>
+        <div class="row"><div class="dot"></div>Playing basketball and volleyball</div>
+        <div class="row"><div class="dot"></div>Coding</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <p class="label">What I've Built</p>
+  <h2>Projects</h2>
+  <div class="line"></div>
+  <div class="grid2">
+    <div class="card">
+      <div class="icon">🌐</div>
+      <h3>Personal Portfolio Website</h3>
+      <p>A personal portfolio site built from scratch to showcase projects and skills.</p>
+      <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span></div>
+    </div>
+    <div class="card">
+      <div class="icon">🧮</div>
+      <h3>Simple Calculator</h3>
+      <p>A functional calculator built using Java with basic arithmetic operations.</p>
+      <div class="tags"><span class="tag">Java</span></div>
+    </div>
+    <div class="card">
+      <div class="icon">🖥️</div>
+      <h3>Basic GUI App</h3>
+      <p>A desktop GUI application using Java Swing with interactive components.</p>
+      <div class="tags"><span class="tag">Java</span><span class="tag">Swing</span><span class="tag">GUI</span></div>
+    </div>
+    <div class="card">
+      <div class="icon">🔐</div>
+      <h3>Login Form with Validation</h3>
+      <p>A login form with input validation to ensure proper user credential entry.</p>
+      <div class="tags"><span class="tag">Java</span><span class="tag">Validation</span></div>
+    </div>
+    <div class="card" style="grid-column:span 2;">
+      <div class="icon">📚</div>
+      <h3>School Projects — Quizzes & Forms</h3>
+      <p>Small academic projects including quiz apps and forms built as part of IT coursework.</p>
+      <div class="tags"><span class="tag">Java</span><span class="tag">HTML</span><span class="tag">CSS</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <p class="label">What I Know</p>
+  <h2>Skills</h2>
+  <div class="line"></div>
+  <div class="grid3">
+    <div class="skill-g">
+      <h4>Languages</h4>
+      <div class="row"><div class="dot"></div>Java</div>
+      <div class="row"><div class="dot"></div>HTML</div>
+      <div class="row"><div class="dot"></div>CSS</div>
+    </div>
+    <div class="skill-g">
+      <h4>Tools & IDEs</h4>
+      <div class="row"><div class="dot"></div>VS Code</div>
+      <div class="row"><div class="dot"></div>NetBeans</div>
+      <div class="row"><div class="dot"></div>Git (Basics)</div>
+    </div>
+    <div class="skill-g">
+      <h4>Concepts</h4>
+      <div class="row"><div class="dot"></div>OOP</div>
+      <div class="row"><div class="dot"></div>GUI Programming</div>
+      <div class="row"><div class="dot"></div>Web Layout</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <p class="label">Say Hello</p>
+  <h2>Contact</h2>
+  <div class="line"></div>
+  <div class="contact-box">
+    <p>I'm open to collaborations, internships, and new learning opportunities. Feel free to reach out!</p>
+    <div class="clinks">
+      <a href="mailto:chvi.corpuz.au@phinmaed.com" class="clink">✉ Email Me</a>
+      <a href="https://github.com/charzzzz" class="clink">🐙 GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>Charles Corpuz · 2026</footer>
+
+</body>
+</html>
